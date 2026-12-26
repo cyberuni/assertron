@@ -2,7 +2,7 @@
 	"name": "assertron",
 	"version": "11.7.3",
 	"description": "A supplementary assertion library",
-	"homepage": "https://github.com/cyberuni/assertron",
+	"homepage": "https://cyberuni.github.io/assertron/",
 	"bugs": {
 		"url": "https://github.com/cyberuni/assertron/issues"
 	},
