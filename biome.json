@@ -26,6 +26,16 @@
 		}
 	],
 	"files": {
-		"includes": ["!cjs", "!esm", "!tslib", "!coverage", "!.turbo", "!skills-lock.json", "!CHANGELOG.md"]
+		"includes": [
+			"!**/.astro",
+			"!**/dist",
+			"!cjs",
+			"!esm",
+			"!tslib",
+			"!coverage",
+			"!.turbo",
+			"!skills-lock.json",
+			"!CHANGELOG.md"
+		]
 	}
 }

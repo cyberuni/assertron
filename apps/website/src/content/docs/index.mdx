@@ -1,0 +1,89 @@
+---
+title: assertron
+description: Assertions for errors, promises, partial object shapes and the order code runs in.
+template: splash
+hero:
+  tagline: Assert what was thrown, what shape a value has, and what order your code ran in.
+  actions:
+    - text: assertron
+      link: /assertron/reference/
+      icon: right-arrow
+    - text: AssertOrder
+      link: /assertron/order/
+      icon: list-format
+      variant: minimal
+---
+
+## What it does
+
+`assertron` is a set of assertion functions that you call from any test runner, or from plain code.
+Each one throws when the check fails.
+
+`throws` hands you the error, so you can keep checking it:
+
+```ts
+import { assertron } from 'assertron'
+
+const error = assertron.throws(() => {
+	JSON.parse('{')
+}, SyntaxError)
+
+console.log(error.name) // => 'SyntaxError'
+```
+
+`satisfies` checks only the properties you name. Each can be a value, a `RegExp` or a predicate function.
+
+```ts
+import { assertron } from 'assertron'
+
+const user = { id: 7, name: 'Ada Lovelace', roles: ['admin'], createdAt: 1700000000 }
+
+assertron.satisfies(user, { name: /^Ada/, id: (id) => id > 0 })
+
+const error = assertron.throws(() => assertron.satisfies(user, { id: 8 }))
+
+console.log(error.message) // => 'Expect id to satisfy 8, but received 7'
+```
+
+`AssertOrder` checks that code runs in the order you expect:
+
+```ts
+import { AssertOrder, assertron } from 'assertron'
+
+const order = new AssertOrder()
+
+order.once(1)
+order.once(2)
+
+const error = assertron.throws(() => order.once(2))
+
+console.log(error.message) // => "Expecting 'is(3)', 'once(3)', 'any([3])', but received 'once(2)'"
+```
+
+## Do you need it?
+
+It helps when your runner's built-in assertions do not cover what you want to check:
+
+- [take the thrown or rejected value](/assertron/reference/#throws) and go on testing it
+- [match part of an object](/assertron/reference/#satisfies) with patterns and predicates
+- [check the order of calls](/assertron/order/) across callbacks and promises
+- [compare file paths](/assertron/reference/#pathequal) written with `/` or `\`
+
+It is not a test runner: it does not find or run tests, and it does not report results.
+If your runner already covers these checks, you do not need another dependency.
+
+## Install
+
+```sh
+npm install assertron
+```
+
+```ts
+import { assertron } from 'assertron'
+import a from 'assertron'
+
+console.log(a === assertron) // => true
+```
+
+The package ships ES module and CommonJS builds with type declarations, and declares Node.js 20 or later.
+Its CI loads the build on Node.js, Bun and Deno. From CommonJS, use `require('assertron').assertron`.
