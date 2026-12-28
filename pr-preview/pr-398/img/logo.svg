@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="assertron">
+  <g class="s">
+    <circle cx="64" cy="64" r="49"/><path d="M39 66l18 18 33-38"/>
+  </g>
+  <style>.s{fill:none;stroke:#000;stroke-width:10;stroke-linecap:round;stroke-linejoin:round}@media (prefers-color-scheme:dark){.s{stroke:#fff}}</style>
+</svg>
