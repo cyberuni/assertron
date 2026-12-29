@@ -18,7 +18,7 @@ export type Assertron = {
 	isInstanceof<T extends AnyConstructor>(value: unknown, type: T): asserts value is InstanceType<T>
 	pathEqual(actual: string, expected: string): void
 	rejects<R = any>(promise: Promise<any>): Promise<R>
-	repeat<R>(fn: () => R | (() => Promise<R>), times: number): ReturnType<typeof fn> extends Promise<R> ? Promise<R> : R
+	repeat: typeof repeat
 	resolves(promise: Promise<any>): Promise<void>
 	satisfies<Actual, Expected extends Actual>(actual: Actual, expected: SatisfyExpectation<Expected>): void
 	throws<E extends Error>(value: PromiseLike<any>, error?: ErrorValidator | ErrorConstructor<E>): Promise<E>

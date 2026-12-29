@@ -1,5 +1,14 @@
 import a, { FailOnOccurrence } from '../index.js'
 
+test('repeat skips the function when times is zero', () => {
+	let count = 0
+	const result = a.repeat(() => ++count, 0)
+
+	expect(count).toBe(0)
+	expect(result).toBeUndefined()
+	expectTypeOf(result).toEqualTypeOf<undefined>()
+})
+
 test('repeat function n times', () => {
 	let count = 0
 	a.repeat(() => ++count, 10)
@@ -59,4 +68,18 @@ test('rejected error is captured as inner error and indicate which call failed',
 
 	expect(err.occurrence).toBe(5)
 	expect(err.error.message).toBe('failed')
+})
+
+test.each([1, 3])('repeat wraps a rejection on the final call (times = %i)', async (times) => {
+	let count = 0
+	const error = new Error('failed')
+	const err = await a.throws(
+		a.repeat(async () => {
+			if (++count === times) throw error
+		}, times),
+		FailOnOccurrence,
+	)
+
+	expect(err.occurrence).toBe(times)
+	expect(err.error).toBe(error)
 })
