@@ -1,5 +1,11 @@
 # assertron
 
+## 11.7.4
+
+### Patch Changes
+
+- 8c65aa8: Point the package `homepage` at the new website, https://cyberuni.github.io/assertron/.
+
 ## 11.7.3
 
 ### Patch Changes
