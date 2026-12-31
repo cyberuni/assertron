@@ -221,3 +221,23 @@ test('throw if function returns an object', () => {
 	const err = assertThrows(() => a.throws(() => new Dummy()), AssertionError)
 	expect(err.message).toBe(`Expect function to throw, but it returned 'Dummy { a: 1 }' instead.`)
 })
+
+test('Error rejects a thrown primitive', () => {
+	const err = assertThrows(
+		() =>
+			a.throws(() => {
+				throw 1
+			}, Error),
+		AssertionError,
+	)
+	t.strictEqual(err.message, "Unexpected error. Expecting 'Error' but received 1")
+})
+
+test('Error rejects a non-error promise rejection', async () => {
+	await assertAsyncThrows(() => a.throws(Promise.reject('not an error'), Error), AssertionError)
+})
+
+test('Error accepts an instance of a subclass', async () => {
+	const cause = new TypeError('invalid value')
+	t.strictEqual(await a.throws(Promise.reject(cause), Error), cause)
+})
