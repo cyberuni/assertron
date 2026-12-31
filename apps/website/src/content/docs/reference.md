@@ -416,11 +416,13 @@ await assertron.resolves(Promise.reject(new Error('boom'))) // => throws Asserti
 ## repeat
 
 ```text
+repeat(fn: () => R, times: 0): undefined
 repeat(fn: () => R, times: number): R
 ```
 
-Calls `fn` `times` times and returns the last result. When `fn` returns a promise, each call waits for the
-one before it. A failed call throws [`FailOnOccurrence`](#errors), which says which call failed.
+Calls `fn` `times` times and returns the last result. When `times` is zero, it returns `undefined` without
+calling `fn`. When `fn` returns a promise, each call waits for the one before it. A failed call throws
+[`FailOnOccurrence`](#errors), which says which call failed.
 
 ```ts
 import { assertron, FailOnOccurrence } from 'assertron'
@@ -441,18 +443,14 @@ console.log(error.occurrence) // => 2
 console.log(error.message) // => "Failed on 2 occurrence: Error('boom')"
 ```
 
-Two limits:
-
-- When `fn` is asynchronous and only the last call rejects, you get the original error, not `FailOnOccurrence`.
-- `times` must be a whole number of at least 1. Otherwise `repeat` never reaches its last call.
-  Thousands of calls run out of call stack with a synchronous `fn`.
+`times` must be a nonnegative integer. A large number of synchronous calls can exhaust the call stack.
 
 ```ts
 import { assertron } from 'assertron'
 
 const fail = async () => Promise.reject(new Error('boom'))
 
-await assertron.repeat(fail, 1) // => throws Error
+await assertron.repeat(fail, 1) // => throws FailOnOccurrence
 ```
 
 ## Errors
